@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO DO LIST</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .main {
+            max-width: 500px;
+            margin: 200px auto;
+
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .todo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .todo input[type="text"] {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .todo button {
+            margin-left: 10px;
+            background: red;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .todo input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        #add-todo {
+            width: 100%;
+            padding: 10px;
+            background: #28a745;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #add-todo:hover {
+            background: #218838;
+        }
+
+        .checked {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <strong>TO DO LIST</strong>
+            </div>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Contacts</a></li>
+                <li><a href="#">Sign in</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main">
+        <h2>My To-Do List</h2>
+        <div id="todo-container"></div>
+        <button id="add-todo">Add Task</button>
+    </div>
+
+    <script>
+        const container = document.getElementById('todo-container');
+        const addBtn = document.getElementById('add-todo');
+
+        // Function to create a todo item
+        function createTodo(text = "") {
+            const div = document.createElement('div');
+            div.classList.add('todo');
+            div.innerHTML = `
+            <input type="checkbox">
+            <input type="text" value="${text}" placeholder="Write a task...">
+            <button>Delete</button>
+        `;
+
+            // Checkbox event
+            div.querySelector('input[type="checkbox"]').addEventListener('change', function () {
+                const inputField = div.querySelector('input[type="text"]');
+                if (this.checked) {
+                    inputField.classList.add('checked');
+                } else {
+                    inputField.classList.remove('checked');
+                }
+            });
+
+            // Delete button event
+            div.querySelector('button').addEventListener('click', () => {
+                container.removeChild(div);
+            });
+
+            container.appendChild(div);
+        }
+
+        // Add new todo on button click
+        addBtn.addEventListener('click', () => createTodo());
+    </script>
+
+</body>
+
+</html>
